@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install pillow==11.3.0
       - run: python scripts/submit.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

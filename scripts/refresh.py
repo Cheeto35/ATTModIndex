@@ -8,9 +8,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import github as gh  # noqa: E402
 import indexlib as il  # noqa: E402
+import scan  # noqa: E402
 
 
-def refresh(mods):
+def refresh(mods, download=None):
+    download = download or gh.download
     out = []
     for entry in mods:
         try:
@@ -20,8 +22,23 @@ def refresh(mods):
             print(f"skip {entry.get('id')}: {e}")
             out.append(entry)
             continue
-        out.append(il.refresh_entry(entry, release, repo_exists=info is not None))
+        out.append(check(il.refresh_entry(entry, release, repo_exists=info is not None), entry, download))
     return out
+
+
+def check(new, old, download):
+    """The automatic safety check, for releases that changed since the last one (or were never checked)."""
+    if new.get("unavailable"):
+        return new
+    scan.carry_hashes(new, old)
+    if scan.needs_scan(new):
+        try:
+            scan.scan_entry(new, lambda url: download(url, scan.MAX_SCAN + 1))
+            print(f"checked {new['id']} {new['latest'].get('tag')}: "
+                  f"{len(new['scan']['warnings'])} warnings, {len(new['scan']['notes'])} notes")
+        except Exception as e:  # try again next hour
+            print(f"couldn't check {new.get('id')}: {e}")
+    return new
 
 
 def main():

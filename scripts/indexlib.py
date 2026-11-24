@@ -6,7 +6,15 @@ import zipfile
 
 SIDES = ("client", "server", "both")
 LABELS = {"repository url": "repo", "mod name": "name", "description": "description", "side": "side",
-          "tags": "tags", "mod": "mod", "why? (optional)": "why"}
+          "tags": "tags", "image (optional)": "image", "mod": "mod", "why? (optional)": "why"}
+# The tags everyone picks from (Mod Manager shows them as filters). Submitters can add their own as well.
+DEFAULT_TAGS = ("gameplay", "combat", "crafting", "building", "items", "creatures", "quality of life", "visual",
+                "server tools", "library")
+TAG_ALIASES = {"qol": "quality of life", "quality-of-life": "quality of life", "visuals": "visual",
+               "graphics": "visual", "server": "server tools", "admin": "server tools", "lib": "library",
+               "api": "library", "build": "building", "craft": "crafting", "fight": "combat", "pvp": "combat",
+               "item": "items", "mobs": "creatures", "creature": "creatures"}
+MAX_TAGS = 6
 NO_RESPONSE = "_No response_"
 
 BAD_LINK = "That doesn't look like a GitHub repo link."
@@ -63,9 +71,17 @@ def _ext(name):
     return name.rsplit(".", 1)[-1].lower() if "." in name else ""
 
 
+def _asset(a):
+    out = {"name": a["name"], "url": a["browser_download_url"], "size": a.get("size", 0)}
+    if a.get("digest"):  # GitHub's own sha256 of the file, when it has one
+        out["digest"] = a["digest"]
+    if a.get("updated_at"):
+        out["updated"] = a["updated_at"]
+    return out
+
+
 def latest_block(release):
-    assets = [{"name": a["name"], "url": a["browser_download_url"], "size": a.get("size", 0)}
-              for a in release.get("assets", []) if _ext(a.get("name", "")) in ("dll", "zip")]
+    assets = [_asset(a) for a in release.get("assets", []) if _ext(a.get("name", "")) in ("dll", "zip")]
     return {"tag": release.get("tag_name"), "published": (release.get("published_at") or "")[:10],
             "assets": assets}
 
@@ -79,12 +95,14 @@ def zip_has_dll(data):
 
 
 def _tags(text):
+    """Comma (or line) separated tags -> lower case, the usual names for common ones, no repeats."""
     out = []
-    for t in (text or "").split(","):
-        t = t.strip().lower()[:24]
+    for t in re.split(r"[,\n]", text or ""):
+        t = " ".join(t.strip().lstrip("-*").replace("[x]", "").replace("[X]", "").split()).lower()[:24]
+        t = TAG_ALIASES.get(t, t)
         if t and t not in out:
             out.append(t)
-    return out[:5]
+    return out[:MAX_TAGS]
 
 
 def validate_submission(fields, existing_ids, release, today=None, submitter=None):
@@ -149,7 +167,7 @@ def _owner_names(entry):
 def update_listing(old, new):
     """An owner's re-submission: new details and release, but keep when and by whom it was first added."""
     merged = dict(new)
-    for key in ("id", "added", "submitted_by"):
+    for key in ("id", "added", "submitted_by", "image"):
         if key in old:
             merged[key] = old[key]
     merged.pop("unavailable", None)

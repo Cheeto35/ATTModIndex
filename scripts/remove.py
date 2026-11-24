@@ -5,6 +5,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import github as gh  # noqa: E402
+import images  # noqa: E402
 import indexlib as il  # noqa: E402
 
 REMOVED = "Removed. It will disappear from Mod Manager within a few minutes."
@@ -24,6 +25,7 @@ def main():
                 {"body": f"Couldn't remove this mod: {reason}"})
         return
     gh.save_mods(il.remove_entry(mods, entry["id"]))
+    images.delete(entry.get("image"))
     gh.commit_and_push(f"Remove {entry['name']} ({entry['repo']}) (#{number})")
     gh.call("POST", f"/repos/{repo}/issues/{number}/comments", {"body": REMOVED})
     gh.close_issue(repo, number)

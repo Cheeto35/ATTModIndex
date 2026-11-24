@@ -40,4 +40,14 @@ body:
     id: tags
     attributes:
       label: Tags
-      description: Optional, comma separated (up to 5).
+      description: >-
+        Optional, comma separated (up to 6). Pick from gameplay, combat, crafting, building, items, creatures,
+        quality of life, visual, server tools, library, or add your own.
+  - type: textarea
+    id: image
+    attributes:
+      label: Image (optional)
+      description: >-
+        Drag a picture here, or paste a link to one (PNG, JPG, GIF or WebP, up to 8 MB). It's shown as a
+        square, so a logo or icon works best. When editing a listing, leave this empty to keep the current
+        picture, or write "none" to remove it.

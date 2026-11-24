@@ -58,12 +58,17 @@ def save_mods(mods, path="mods.json"):
         f.write("\n")
 
 
-def commit_and_push(message, path="mods.json"):
+def commit_and_push(message, path="mods.json", extra=("images",)):
+    """Commits mods.json (and the images folder, including deleted pictures) and pushes."""
     def run(*args):
         subprocess.run(["git", *args], check=True)
     run("config", "user.name", "github-actions[bot]")
     run("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
     run("add", path)
+    for folder in extra:
+        if os.path.isdir(folder) or subprocess.run(["git", "ls-files", "--error-unmatch", folder],
+                                                   capture_output=True).returncode == 0:
+            run("add", "-A", folder)
     if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
         return False
     run("commit", "-m", message)

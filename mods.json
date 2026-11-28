@@ -1,34 +1,5 @@
 [
   {
-    "id": "bluesugar3/bluesingamestringtool",
-    "name": "BluesinGameStringTool",
-    "repo": "Bluesugar3/BluesInGameStringTool",
-    "author": "Bluesugar3",
-    "description": "Unrestricted slots for any slot",
-    "side": "both",
-    "tags": [
-      "goonable"
-    ],
-    "added": "2026-11-24",
-    "latest": {
-      "tag": "v1.0.0",
-      "published": "2026-11-26",
-      "assets": [
-        {
-          "name": "BluesUnrestrictedCrafting.dll",
-          "url": "https://github.com/Bluesugar3/BluesUnrestrictedCrafting/releases/download/v1.0.0/BluesUnrestrictedCrafting.dll",
-          "size": 20480
-        },
-        {
-          "name": "BluesUnrestrictedCrafting.Quest.dll",
-          "url": "https://github.com/Bluesugar3/BluesUnrestrictedCrafting/releases/download/v1.0.0/BluesUnrestrictedCrafting.Quest.dll",
-          "size": 12288
-        }
-      ]
-    },
-    "submitted_by": "Bluesugar3"
-  },
-  {
     "id": "cheeto35/cheetoscrystalleather",
     "name": "Crystal Leather",
     "repo": "Cheeto35/CheetosCrystalLeather",

@@ -21,16 +21,29 @@
         {
           "name": "CrystalLeather.dll",
           "url": "https://github.com/Cheeto35/CheetosCrystalLeather/releases/download/v1.1.1/CrystalLeather.dll",
-          "size": 62464
+          "size": 62464,
+          "digest": "sha256:c0cf8f04c11fe0dd896a9ef2fd0af6f50d6c3f94d9f792fb37c7f61b4bec7670",
+          "updated": "2026-11-24T21:20:25Z",
+          "sha256": "c0cf8f04c11fe0dd896a9ef2fd0af6f50d6c3f94d9f792fb37c7f61b4bec7670"
         },
         {
           "name": "CrystalLeather.Quest.dll",
           "url": "https://github.com/Cheeto35/CheetosCrystalLeather/releases/download/v1.1.1/CrystalLeather.Quest.dll",
-          "size": 42496
+          "size": 42496,
+          "digest": "sha256:e0b90e9274c580e8e10db9cfa9f4574dbfc029e12ec0a42169a2c76dae0a5311",
+          "updated": "2026-11-24T21:20:24Z",
+          "sha256": "e0b90e9274c580e8e10db9cfa9f4574dbfc029e12ec0a42169a2c76dae0a5311"
         }
       ]
     },
-    "submitted_by": "Cheeto35"
+    "submitted_by": "Cheeto35",
+    "scan": {
+      "version": 1,
+      "tag": "v1.1.1",
+      "date": "2026-11-28",
+      "warnings": [],
+      "notes": []
+    }
   },
   {
     "id": "cheeto35/cheetositemstobags",
@@ -52,11 +65,21 @@
         {
           "name": "ItemsToBags.dll",
           "url": "https://github.com/Cheeto35/CheetosItemsToBags/releases/download/v1.0.0/ItemsToBags.dll",
-          "size": 23552
+          "size": 23552,
+          "digest": "sha256:dee616649932b200c793659960d41230cdee8edc47f28d40342317f7e916eb96",
+          "updated": "2026-11-24T09:27:06Z",
+          "sha256": "dee616649932b200c793659960d41230cdee8edc47f28d40342317f7e916eb96"
         }
       ]
     },
-    "submitted_by": "Cheeto35"
+    "submitted_by": "Cheeto35",
+    "scan": {
+      "version": 1,
+      "tag": "v1.0.0",
+      "date": "2026-11-28",
+      "warnings": [],
+      "notes": []
+    }
   },
   {
     "id": "cheeto35/cheetosorespawnfix",
@@ -78,11 +101,21 @@
         {
           "name": "CheetosOreSpawnFix.dll",
           "url": "https://github.com/Cheeto35/CheetosOreSpawnFix/releases/download/v1.1.5/CheetosOreSpawnFix.dll",
-          "size": 98304
+          "size": 98304,
+          "digest": "sha256:6c570660bf12d401ab8fe2277d1dd8fd8793c8e32160288dcea5463c9afafaa9",
+          "updated": "2026-11-18T21:04:48Z",
+          "sha256": "6c570660bf12d401ab8fe2277d1dd8fd8793c8e32160288dcea5463c9afafaa9"
         }
       ]
     },
-    "submitted_by": "Cheeto35"
+    "submitted_by": "Cheeto35",
+    "scan": {
+      "version": 1,
+      "tag": "v1.1.5",
+      "date": "2026-11-28",
+      "warnings": [],
+      "notes": []
+    }
   },
   {
     "id": "cheeto35/satchel",
@@ -106,16 +139,29 @@
         {
           "name": "Satchel.dll",
           "url": "https://github.com/Cheeto35/Satchel/releases/download/v1.1.0/Satchel.dll",
-          "size": 128000
+          "size": 128000,
+          "digest": "sha256:f9f621ab7b26f9a0ba7932762f497d56f8ede2438a6b805ee85895a45474a0dd",
+          "updated": "2026-11-24T20:15:29Z",
+          "sha256": "f9f621ab7b26f9a0ba7932762f497d56f8ede2438a6b805ee85895a45474a0dd"
         },
         {
           "name": "SatchelQuest.dll",
           "url": "https://github.com/Cheeto35/Satchel/releases/download/v1.1.0/SatchelQuest.dll",
-          "size": 148480
+          "size": 148480,
+          "digest": "sha256:905e238c8293765c4c367f333cf31dbbdb64a028e6d8fcd7bc0dbcfac8c5df44",
+          "updated": "2026-11-24T20:15:29Z",
+          "sha256": "905e238c8293765c4c367f333cf31dbbdb64a028e6d8fcd7bc0dbcfac8c5df44"
         }
       ]
     },
-    "submitted_by": "Cheeto35"
+    "submitted_by": "Cheeto35",
+    "scan": {
+      "version": 1,
+      "tag": "v1.1.0",
+      "date": "2026-11-28",
+      "warnings": [],
+      "notes": []
+    }
   },
   {
     "id": "jonathandonkerlot/mappininspector",
@@ -136,10 +182,20 @@
         {
           "name": "MapPinInspector.dll",
           "url": "https://github.com/JonathanDonkerlot/MapPinInspector/releases/download/1.1.2/MapPinInspector.dll",
-          "size": 63488
+          "size": 63488,
+          "digest": "sha256:c7eb746e4e7b27ff2c2cff8eb3c1957dd47d8c69a2329d76631f3a463774da2e",
+          "updated": "2026-11-24T18:32:12Z",
+          "sha256": "c7eb746e4e7b27ff2c2cff8eb3c1957dd47d8c69a2329d76631f3a463774da2e"
         }
       ]
     },
-    "submitted_by": "JonathanDonkerlot"
+    "submitted_by": "JonathanDonkerlot",
+    "scan": {
+      "version": 1,
+      "tag": "1.1.2",
+      "date": "2026-11-28",
+      "warnings": [],
+      "notes": []
+    }
   }
 ]

@@ -99,5 +99,15 @@ def main():
     gh.close_issue(repo, number)
 
 
+def has_image():
+    """True when the submission's Image field has a picture or link (so the workflow installs Pillow)."""
+    with open(os.environ["GITHUB_EVENT_PATH"], "r", encoding="utf-8") as f:
+        body = json.load(f)["issue"].get("body") or ""
+    text = il.parse_issue_form(body).get("image") or ""
+    return bool(text.strip()) and not images.wants_removal(text)
+
+
 if __name__ == "__main__":
+    if "--has-image" in sys.argv:
+        sys.exit(0 if has_image() else 1)
     main()

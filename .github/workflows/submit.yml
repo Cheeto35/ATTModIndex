@@ -17,7 +17,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pillow==11.3.0
+      - name: Install Pillow (only needed when the submission has a picture)
+        run: |
+          if python scripts/submit.py --has-image; then pip install pillow==11.3.0; fi
       - run: python scripts/submit.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

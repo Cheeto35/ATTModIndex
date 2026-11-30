@@ -15,32 +15,32 @@
     ],
     "added": "2026-11-23",
     "latest": {
-      "tag": "v1.1.1",
-      "published": "2026-11-24",
+      "tag": "v1.1.2",
+      "published": "2026-11-30",
       "assets": [
         {
           "name": "CrystalLeather.dll",
-          "url": "https://github.com/Cheeto35/CheetosCrystalLeather/releases/download/v1.1.1/CrystalLeather.dll",
-          "size": 62464,
-          "digest": "sha256:c0cf8f04c11fe0dd896a9ef2fd0af6f50d6c3f94d9f792fb37c7f61b4bec7670",
-          "updated": "2026-11-24T21:20:25Z",
-          "sha256": "c0cf8f04c11fe0dd896a9ef2fd0af6f50d6c3f94d9f792fb37c7f61b4bec7670"
+          "url": "https://github.com/Cheeto35/CheetosCrystalLeather/releases/download/v1.1.2/CrystalLeather.dll",
+          "size": 64512,
+          "digest": "sha256:f20a3b5cc7791b2d69297fb165741af469ef215c646eab4fded0b5bb2e19c997",
+          "updated": "2026-11-30T02:39:06Z",
+          "sha256": "f20a3b5cc7791b2d69297fb165741af469ef215c646eab4fded0b5bb2e19c997"
         },
         {
           "name": "CrystalLeather.Quest.dll",
-          "url": "https://github.com/Cheeto35/CheetosCrystalLeather/releases/download/v1.1.1/CrystalLeather.Quest.dll",
-          "size": 42496,
-          "digest": "sha256:e0b90e9274c580e8e10db9cfa9f4574dbfc029e12ec0a42169a2c76dae0a5311",
-          "updated": "2026-11-24T21:20:24Z",
-          "sha256": "e0b90e9274c580e8e10db9cfa9f4574dbfc029e12ec0a42169a2c76dae0a5311"
+          "url": "https://github.com/Cheeto35/CheetosCrystalLeather/releases/download/v1.1.2/CrystalLeather.Quest.dll",
+          "size": 45056,
+          "digest": "sha256:f1205234c8bb1d0888a54519dee95e5f91814c91443940f4c19f9555306ba8d1",
+          "updated": "2026-11-30T02:39:06Z",
+          "sha256": "f1205234c8bb1d0888a54519dee95e5f91814c91443940f4c19f9555306ba8d1"
         }
       ]
     },
     "submitted_by": "Cheeto35",
     "scan": {
       "version": 1,
-      "tag": "v1.1.1",
-      "date": "2026-11-28",
+      "tag": "v1.1.2",
+      "date": "2026-11-30",
       "warnings": [],
       "notes": []
     }
